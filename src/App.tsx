@@ -10,7 +10,7 @@ export default function App() {
   const [view, setView] = useState<View>('landing')
 
   return (
-    <div className="w-full max-w-md mx-auto min-h-screen relative overflow-hidden bg-[#faf9f7]">
+    <div className="w-full max-w-md mx-auto bg-[#faf9f7]">
       <AnimatePresence mode="wait">
         {view === 'landing' && (
           <motion.div
@@ -19,7 +19,6 @@ export default function App() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0"
           >
             <Landing onChoose={setView} />
           </motion.div>
@@ -32,7 +31,7 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -30 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0"
+            style={{ position: 'fixed', inset: 0, maxWidth: '448px', margin: '0 auto' }}
           >
             <MitraApp onBack={() => setView('landing')} />
           </motion.div>
@@ -45,7 +44,7 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -30 }}
             transition={{ duration: 0.3 }}
-            className="absolute inset-0"
+            style={{ position: 'fixed', inset: 0, maxWidth: '448px', margin: '0 auto' }}
           >
             <SahaayaApp onBack={() => setView('landing')} />
           </motion.div>
